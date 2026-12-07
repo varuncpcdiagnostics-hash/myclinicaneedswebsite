@@ -1,4 +1,4 @@
-﻿import "server-only";
+import "server-only";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
 
@@ -14,9 +14,11 @@ async function localRequest() {
 }
 
 export function staffConfigured() {
+  const minimumPasswordLength = process.env.ALLOW_SHORT_STAFF_PASSWORD === "1" ? 8 : 24;
   return (process.env.SESSION_SECRET?.length ?? 0) >= 32 &&
-    (localAdminEnabled() || (process.env.STAFF_PASSWORD?.length ?? 0) >= 24);
+    (localAdminEnabled() || (process.env.STAFF_PASSWORD?.length ?? 0) >= minimumPasswordLength);
 }
+
 
 export async function passwordMatches(value: string, username?: string) {
   if (!staffConfigured() || value.length > 256) return false;
