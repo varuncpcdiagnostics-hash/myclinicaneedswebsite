@@ -31,16 +31,29 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </header>
         {children}
         {whatsapp && /^[1-9]\d{7,14}$/.test(whatsapp) && <a className="button primary whatsapp-enquiry" href={`https://wa.me/${whatsapp}`}>WhatsApp enquiry</a>}
-        <footer className="wrap footer">
-          <Link href="/" className="brand">MyClinical<span>Need</span></Link>
-          <a href="mailto:info@myclinicalneeds.com">info@myclinicalneeds.com</a>
-          <span>Thrissur, Kerala, India</span>
+        <footer className="footer">
+          <div className="wrap footer-grid">
+            <div className="footer-identity">
+              <Link href="/" className="brand">
+                <span className="brand-icon"><Activity size={21} aria-hidden="true" /></span>
+                MyClinical<span>Need</span>
+              </Link>
+              <p>Healthcare software since 2008</p>
+            </div>
+            <nav aria-label="Footer navigation">
+              <Link href="/#solutions">Products</Link>
+              <Link href="/#about">Company</Link>
+              <Link href="/live-demo">Live demos</Link>
+              <Link href="/contact?demo=1">Request a demo</Link>
+            </nav>
+            <address>
+              <a href="mailto:info@myclinicalneeds.com">info@myclinicalneeds.com</a>
+              <a href="tel:+919961018888">+91 99610 18888</a>
+              <span>Thrissur, Kerala, India</span>
+            </address>
+          </div>
         </footer>
       </body>
     </html>
   );
 }
-
-
-
-
