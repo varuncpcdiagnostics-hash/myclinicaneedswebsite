@@ -1,4 +1,13 @@
-﻿:root{color-scheme:light;--ink:#171717;--muted:#525252;--teal:#262626;--mint:#f0f0f0;--line:#e1e1e1;--paper:#fff}
+﻿:root{
+  color-scheme:light;
+  --ink:#18191b;
+  --muted:#56585d;
+  --teal:#25272b;
+  --mint:#eeeef0;
+  --line:#d9dade;
+  --paper:#fafafb;
+  --silver-lines:repeating-linear-gradient(135deg,#fff8 0 1px,transparent 1px 7px);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:var(--paper);font-family:Arial,Helvetica,sans-serif}
@@ -51,7 +60,7 @@ address svg{color:var(--teal);flex:none}
 .form-card h2{font-size:1.64rem;margin-bottom:20px}
 .form-card .page-title{margin-bottom:18px}
 label{display:grid;gap:6px;margin-bottom:15px;font-size:.9rem;font-weight:700}
-input,select,textarea{width:100%;color:var(--ink);background:#fcfefd;border:1px solid #bccec7;border-radius:8px;padding:10px 11px;min-height:44px}
+input,select,textarea{width:100%;color:var(--ink);background:#fcfcfd;border:1px solid #c5c6ca;border-radius:8px;padding:10px 11px;min-height:44px}
 textarea{resize:vertical}
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .help{color:var(--muted);font-size:.83rem;margin-bottom:14px}
@@ -183,19 +192,57 @@ body{font-family:Geist,Inter,system-ui,sans-serif}
 .preview-switch[aria-pressed="true"]{background:#fff;border-color:#d4d4d4}
 .preview-link{display:inline-block;margin:0 18px 16px;text-decoration:underline}
 
-:root{--ink:#162739;--muted:#4d6070;--teal:#135362;--mint:#e6f0f0;--line:#d6e1e5;--paper:#fbfcfd}
-.header{box-shadow:0 2px 14px #16273908}
-.hero{background:radial-gradient(ellipse at 79% 18%,#fff 0%,transparent 54%),linear-gradient(120deg,#edf3f5,#dae5e9)}
-.hero h1 em{color:#135362}
-.about,.highlights{background:#eff4f5}
-.primary:hover{background:#0c3c49}
-.secondary:hover{background:#edf4f5;border-color:#71959c}
-:focus-visible{outline-color:#176575}
-#solutions .card:nth-child(-n+2),.product-intro{background:linear-gradient(145deg,#fff,#e6eff1)}
-.preview-nav{background:#e6eef1}
-.preview-body li{background:#f0f5f6}
+.header{box-shadow:0 2px 14px #1919190a}
+.hero{
+  color:#f7f7f8;
+  background:
+    repeating-linear-gradient(137deg,transparent 0 17px,#e3e5ea12 17px 18px,transparent 18px 34px) right / 58% 100% no-repeat,
+    radial-gradient(ellipse at 88% 18%,#4b4d53 0%,transparent 58%),
+    linear-gradient(118deg,#141517,#222428 63%,#2f3136);
+}
+.hero .eyebrow,.hero .intro{color:#d5d6db}
+.hero .eyebrow span{background:#c4c6cb;box-shadow:0 0 0 4px #b7bac120}
+.hero h1 em{color:#c6c8ce}
+.hero .primary{
+  color:#17181a;
+  background:linear-gradient(160deg,#fff,#c6c8ce);
+  border-color:#e1e2e5;
+}
+.hero .primary:hover{background:#fff}
+.hero .secondary{
+  color:#f5f5f6;
+  background:#282a2e;
+  border-color:#787b82;
+}
+.hero .secondary:hover{background:#42444a;border-color:#c3c5ca}
+.hero :focus-visible{outline-color:#e1e2e5}
+.dashboard-preview{
+  color:var(--ink);
+  background:linear-gradient(145deg,#fff,#ededf0);
+  box-shadow:0 26px 65px #0007,0 0 0 1px #cacece80;
+}
+.about,.highlights{background:#efeff1}
+.highlights{border-bottom-color:#d3d4d8}
+.primary:hover{background:#3c3e43}
+.secondary:hover{background:#efeff1;border-color:#8b8e95}
+:focus-visible{outline-color:#555961}
+#solutions .card:nth-child(-n+2),.product-intro{
+  background:
+    var(--silver-lines) right top / 36% 100% no-repeat,
+    linear-gradient(135deg,#fff 12%,#ebecf0 66%,#d9dbe0);
+}
+#solutions .card:nth-child(-n+2):hover{border-color:#80838a}
+.preview-nav{background:#dedfe3}
+.preview-body li{background:#f7f7f8}
 .preview-body li span{color:var(--muted)}
-.login-card{padding:clamp(24px,5vw,40px);box-shadow:0 22px 70px #16273912}
+.footer{border-top:1px solid var(--line)}
+@media(max-width:720px){
+  .hero{
+    background-size:100% 56%,100% 100%,100% 100%;
+    background-position:right bottom,center,center;
+  }
+}
+.login-card{padding:clamp(24px,5vw,40px);box-shadow:0 22px 70px #18191b12}
 .login-card .symbol{margin-bottom:18px}
 .workspace-tools{display:flex;gap:10px;flex-wrap:wrap;margin-block:20px}
 .workspace-heading{margin-block:20px}
