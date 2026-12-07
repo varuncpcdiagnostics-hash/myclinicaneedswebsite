@@ -6,7 +6,5 @@ node_modules/
 next-env.d.ts
 
 .local-db/
-
 .local-attachments/
-
 .vercel/
