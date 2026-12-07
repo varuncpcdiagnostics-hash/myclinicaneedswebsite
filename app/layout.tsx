@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Activity } from "lucide-react";
 import { pageMetadata } from "../lib/seo";
@@ -35,7 +35,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Link href="/" className="brand">MyClinical<span>Need</span></Link>
           <a href="mailto:info@myclinicalneeds.com">info@myclinicalneeds.com</a>
           <span>Thrissur, Kerala, India</span>
-          <Link href="/login">Admin login</Link>
         </footer>
       </body>
     </html>

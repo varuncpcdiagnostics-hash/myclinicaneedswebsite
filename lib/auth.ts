@@ -20,10 +20,10 @@ export function staffConfigured() {
 }
 
 
-export async function passwordMatches(value: string, username?: string) {
+export async function passwordMatches(value: string, username: string) {
   if (!staffConfigured() || value.length > 256) return false;
   if (localAdminEnabled() && (!(await localRequest()) || username !== "admin")) return false;
-  if (!localAdminEnabled() && username !== undefined && username !== (process.env.STAFF_USERNAME || "admin")) return false;
+  if (!localAdminEnabled() && username !== (process.env.STAFF_USERNAME || "admin")) return false;
   const digest = (input: string) => createHash("sha256").update(input).digest();
   return timingSafeEqual(digest(value), digest(staffPassword()));
 }

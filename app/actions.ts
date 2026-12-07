@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { redirect } from "next/navigation";
 import { isDemoProduct } from "../lib/demo";
@@ -49,7 +49,7 @@ export async function submitInquiry(_: FormState, form: FormData): Promise<FormS
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   if (!staffConfigured()) return { message: "Staff sign-in is awaiting configuration." };
-  const username = form.has("username") ? String(form.get("username") ?? "").trim() : undefined;
+  const username = String(form.get("username") ?? "").trim();
   if (!(await passwordMatches(String(form.get("password") ?? ""), username))) {
     return { message: "The sign-in details are incorrect." };
   }
